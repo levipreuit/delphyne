@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [project.scripts]
-delphyne = "delphyne:main"
+delphyne = "delphyne.cli:app"
 
 [build-system]
 requires = ["uv_build>=0.11.29,<0.12.0"]
@@ -33,6 +33,7 @@ dev = [
 docs = [
     "sphinx>=9.1.0,<10.0.0",
 ]
+
 researching = [
     "allure-pytest>=2.16.0,<3.0.0",
     "hypothesis>=6.156.6,<7.0.0",
@@ -48,3 +49,176 @@ researching = [
     "pytest-xdist>=3.8.0,<4.0.0",
     "vcrpy>=8.3.0,<9.0.0",
 ]
+
+[tool.ruff]
+line-length = 88
+indent-width = 4
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+docstring-code-format = true
+preview = true
+
+[tool.ruff.lint]
+preview = true
+unfixable = [
+    # Still reported, but never auto-removed by `--fix`: keeps imports
+    # intact while exploring approaches.
+    "F401",
+]
+select = [
+    "ANN", # flake8 annotations
+    "ASYNC", # flake8 async
+    "S", # flake8 bandit
+    "BLE", # flake8 blind-except
+    "FBT", # flake8 boolean trap
+    "B", # flake8 bugbear
+    "A", # flake8 builtins (catch shadowing)
+    "C4", # flake8 comprehensions
+    "DTZ", # flake8 datetimez
+    "EM", # flake8 errmsg
+    "FIX", # flake8 fixme (pick up fix comments)
+    "ICN", # flake8 import-conventions
+    "I", # isort (import sorting)
+    "LOG", # flake8 logging
+    "G", # flake8 logging-format
+    "INP", # flake8 pep420
+    "T20", # flake8 print
+    "PT", # flake8 pytest-style
+    "RET", # flake8 return
+    "SIM", # flake8 simplify
+    "TID", # flake8 tidy imports, for lazy imports
+    "TC", # flake8 type-checking
+    "ARG", # flake8 unused arguments
+    "PTH", # flake8 use-pathlib
+    "C90", # Mccabe Complexity
+    "N", # pep8 naming
+    "PERF", # perflint to avoid performance issues
+    "E", # pycodestyle errors
+    "W", # pycodestyle warnings
+    "DOC", # pydoclint
+    "D", # pydocstyle
+    "F", # Pyflakes
+    "PL", # All of Pylint
+    "UP", # pyupgrade
+    "FURB", # pythonic ways
+    "RUF005", # consider `{expression}`
+    "RUF008", # no mutable defaults in dataclasses
+    "RUF009", # no function calls in dataclass defaults
+    "RUF012", # make mutable class defaults more explicit
+    "RUF015", # prefer `next({iterable})`
+    "RUF019", # unnecessary key checks
+    "RUF021", # parenthesize chained ops for clarity
+    "RUF022", # `__all__` not sorted
+    "RUF024", # catch mutable fromkeys value args
+    "RUF029", # catch unused asyncs
+    "RUF032", # `Decimal()` called with float literal
+    "RUF034", # catch useless if-else
+    "RUF039", # first argument to `{call}` is not raw string
+    "RUF043", # catch ambiguous `pytest.raises` patterns
+    "RUF045", # catch implicit classvars in dataclass
+    "RUF051", # use `pop` instead of `key in dict` + `del dict[key]`
+    "RUF056", # avoid falsey fallback to `dict.get()` in boolean test positions
+    "RUF058", # don't starmap-zip
+    "RUF059", # properly throw away unused unpacked vars
+    "RUF061", # use context-manager of `pytest.raises`
+    "RUF200", # check pyproject.toml for validity
+]
+ignore = [
+    "TC006",
+    "TC007",
+]
+
+[tool.ruff.lint.flake8-type-checking]
+quote-annotations = true
+runtime-evaluated-base-classes = [
+    "pydantic.BaseModel",
+    "pydantic_settings.BaseSettings",
+]
+runtime-evaluated-decorators = [
+    "pydantic.validate_call",
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pep8-naming]
+classmethod-decorators = [
+    "pydantic.validator",
+]
+extend-ignore-names = ["test_*"]
+
+[tool.ruff.lint.pylint]
+max-nested-blocks = 3
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+    "S101", # pytest relies on bare `assert`
+    "D", # docstrings optional in tests
+    "ANN", # annotations optional in tests
+    "PLR2004", # literal expected values in assertions are fine
+    "PLR6301", # don't want to hear about not using `self` in tests
+    "PLC2701", # don't want to hear about private imports in tests
+    "FBT", # boolean args fine in tests
+    "INP001", # tests/ is deliberately not an importable package
+]
+
+[tool.basedpyright]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "strict"
+analyzeUnannotatedFunctions = true
+deprecateTypingAliases = true
+reportRedeclaration = "information"
+reportDuplicateImport = "warning"
+reportUnreachable = "information"
+enableTypeIgnoreComments = false
+reportPropertyTypeMismatch = "information"
+reportImportCycles = "information"
+# Stub-less third-party libraries: unknown/missing types surface as hints,
+# never errors, so no inline suppressions are ever needed for them.
+reportMissingTypeStubs = "information"
+reportUnknownParameterType = "hint"
+reportUnknownArgumentType = "hint"
+reportUnknownLambdaType = "hint"
+reportUnknownVariableType = "hint"
+reportUnknownMemberType = "hint"
+reportUnnecessaryCast = "information"
+reportUnnecessaryComparison = "information"
+reportUnnecessaryContains = "information"
+reportUnnecessaryIsInstance = "information"
+reportMissingParameterType = "hint"
+reportMissingTypeArgument = "hint"
+reportUnusedCallResult = "hint"
+reportMatchNotExhaustive = "warning"
+reportIgnoreCommentWithoutRule = "warning"
+reportUnnecessaryTypeIgnoreComment = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "-ra",
+    "--strict-config",
+    "--strict-markers",
+    "--cov=delphyne",
+    "--cov-branch",
+    "--cov-fail-under=95",
+    "--cov-report=term-missing",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["delphyne"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+precision = 1
+skip_empty = true
